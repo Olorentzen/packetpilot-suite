@@ -38,7 +38,13 @@ Copy the returned key (format: `PPRO-XXXXXX-YY`).
 
 ## Step 3: Configure PacketPilot Config App
 
-Set these environment variables (or use the Settings UI):
+**Requires a valid license key to run.** The app will not start without one. Get a key from your license administrator (see Step 2 above).
+
+Set the license key:
+- Environment: `PPRO_LICENSE_KEY=PPRO-XXXXXX-YY`
+- Or in the app: Settings → License (the app will prompt you on first run if no key is set)
+
+**Offline grace:** If the license server cannot be reached, Config allows up to 30 days of offline use after the last successful validation.
 
 | Variable | Value |
 |----------|-------|
@@ -47,12 +53,23 @@ Set these environment variables (or use the Settings UI):
 
 ## Step 4: Configure PacketPilot Analyze App
 
-Same as Step 3 — the Analyze app also needs:
+**Can run without a license** — shows a warning banner but remains fully usable. In the future, some premium features may require a license.
+
+For full features, set:
+- Environment: `PPRO_LICENSE_KEY=PPRO-XXXXXX-YY`
+- Or in the app Settings
+
+**Offline grace:** Same as Config — up to 30 days of offline use after last successful check.
 
 | Variable | Value |
 |----------|-------|
 | `LICENSE_SERVER_URL` | `http://localhost:9000` |
-| `PPRO_LICENSE_KEY` | Your generated key |
+| `PPRO_LICENSE_KEY` | Your generated key (optional) |
+
+| Variable | Value |
+|----------|-------|
+| `LICENSE_SERVER_URL` | `http://localhost:9000` |
+| `PPRO_LICENSE_KEY` | Your generated key (optional) |
 
 ## Step 5: Start Using PacketPilot
 
