@@ -1,0 +1,62 @@
+version: "3.9"
+services:
+  license-server:
+    image: ghcr.io/olorentzen/packetpilot-license-server:latest
+    container_name: ppro-license
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: sqlite:////data/licenses.db
+      PORT: "9000"
+    volumes:
+      - ./data/licenses:/data
+    ports:
+      - "9000:9000"
+
+  analyze-api:
+    image: ghcr.io/olorentzen/packetpilot-analyze:latest
+    container_name: ppro-analyze-api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@analyze-db:5432/packetpilot_analyze
+      OLLAMA_BASE_URL: http://ollama:11434
+      AI_SUMMARIES_ENABLED: "false"
+      LICENSE_SERVER_URL: http://license-server:9000
+    ports:
+      - "8000:8000"
+    depends_on:
+      - analyze-db
+      - ollama
+      - license-server
+
+  analyze-db:
+    image: postgres:16-alpine
+    container_name: ppro-analyze-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: packetpilot_analyze
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ppro-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ./data/ollama:/root/.ollama
+
+  analyze-ui:
+    image: ghcr.io/olorentzen/packetpilot-analyze-ui:latest
+    container_name: ppro-analyze-ui
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - analyze-api

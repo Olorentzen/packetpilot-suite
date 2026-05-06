@@ -1,0 +1,31 @@
+=== PacketPilot License Server - Key Generation Guide ===
+
+Your license server is running at http://localhost:9000
+
+To generate license keys for your customers:
+
+1. Open the Admin UI:
+   http://localhost:9000/admin
+
+2. Or use the API directly:
+   curl -X POST http://localhost:9000/licenses \
+     -H "Content-Type: application/json" \
+     -d '{
+       "user": "Customer Name",
+       "expiry": "2027-12-31",
+       "features": {"analyze_pro": true, "config_pro": true},
+       "hw_fingerprint": null
+     }'
+
+3. Share the returned key (e.g. PPRO-A1B2C3-27) with your customer.
+
+Hardware Binding (optional):
+- Set hw_fingerprint to bind a key to specific hardware
+- The client's HW ID is generated from MAC + CPU info
+
+Feature Flags:
+- config_pro: PacketPilot Config application
+- analyze_pro: PacketPilot Analyze application
+- Both are included in the default license
+
+For support: support@db-electronics.no
