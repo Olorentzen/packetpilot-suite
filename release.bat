@@ -7,6 +7,6 @@ if errorlevel 1 (
     exit /b 1
 )
 echo Creating release package...
-powershell -Command "Compress-Archive -Path docker-compose.yml,Makefile,release.bat,README.md,keys,docs -DestinationPath packetpilot-suite.zip -Force"
+powershell -Command "Compress-Archive -Path docker-compose.yml,Makefile,init.sh,init.bat,release.bat,README.md,.env.example,keys,docs -DestinationPath packetpilot-suite.zip -Force"
 echo Done: packetpilot-suite.zip
 pause

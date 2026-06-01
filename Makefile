@@ -1,6 +1,13 @@
-.PHONY: release start stop restart logs clean test
+.PHONY: init release start stop restart logs clean test
 
-start:
+init:
+	@if [ ! -f .env ]; then \
+		./init.sh; \
+	else \
+		echo ".env already exists. Skipping."; \
+	fi
+
+start: init
 	docker compose up -d
 	@echo "PacketPilot Suite starting..."
 	@echo "  License Server:  http://localhost:9000"
@@ -29,5 +36,5 @@ test:
 release:
 	@echo "Building release package..."
 	rm -f packetpilot-suite.zip
-	zip -r packetpilot-suite.zip docker-compose.yml Makefile release.bat README.md keys/ docs/
+	zip -r packetpilot-suite.zip docker-compose.yml Makefile init.sh init.bat release.bat README.md .env.example keys/ docs/
 	@echo "Done: packetpilot-suite.zip"

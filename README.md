@@ -1,37 +1,55 @@
-# PacketPilot Suite
+# PacketPilot Analyze Suite
 
-**Network Ops + AI Diagnostics — Self-Hosted**
+Self-hosted network ops + AI diagnostics. Deploy on your own hardware.
 
-PacketPilot Suite gives you enterprise-grade network management and AI-powered issue analysis. Deploy in 5 minutes. Own your data forever.
+## What's in this bundle
 
-## What's Included
+| Service | Description |
+|---------|-------------|
+| **Analyze UI** | Web interface — submit captures, view AI findings |
+| **Analyze API** | REST API for integrations |
+| **License Server** | Free tier auto-provisioning |
+| **PostgreSQL** | Persistent case storage |
+| **Ollama** | Local AI — no external API calls |
 
-| Component | Description |
-|-----------|-------------|
-| **License Server** | Hardware-bound license management for PacketPilot apps |
-| **Analyze API** | AI-powered network issue analysis with Ollama |
-| **Analyze UI** | Web interface for submitting and reviewing analyses |
-| **PostgreSQL** | Persistent storage for analysis results |
-| **Ollama** | Local LLM inference (no cloud required) |
+**Not included:** PacketPilot Config is a separate Windows desktop application. It is not part of this bundle.
 
 ## Quick Start
 
 ```bash
+# 1. Generate a random Postgres password (writes to .env, gitignored)
+./init.sh        # Linux / Mac
+init.bat         # Windows
+
+# 2. Start the stack
 docker compose up -d
 ```
 
-Then generate a license key and configure your apps. See [docs/QUICK_START.md](docs/QUICK_START.md) for full instructions.
+Wait 45 seconds. Then open http://localhost:3000
+
+See `docs/QUICK_START.md` for full instructions.
+
+**Back up `.env`** alongside your `./data/` directory — losing it means the
+database becomes inaccessible.
 
 ## Requirements
 
 - Docker + Docker Compose
-- 4GB RAM (8GB recommended)
-- Ports: 9000, 8000, 3000, 5432, 11434
+- 4GB RAM minimum (8GB recommended)
+- Ports: 3000, 8000, 9000, 5432, 11434
+
+## PacketPilot Config — Separate Download
+
+PacketPilot Config is a Windows desktop application for SSH-based device configuration. It is distributed separately and is not part of this bundle.
+
+Download: https://packetpilot.db-electronics.no
+
+Config activates its free tier automatically on first launch — no license key needed upfront.
 
 ## Documentation
 
-- [Quick Start Guide](docs/QUICK_START.md) — 5-minute setup
-- [License Key Setup](keys/SETUP_GUIDE.txt) — Generating keys for customers
+- [Quick Start](docs/QUICK_START.md) — 5-minute setup
+- [Lab Guide](docs/LAB_GUIDE.pdf) — Full hands-on walkthrough
 
 ## Support
 
